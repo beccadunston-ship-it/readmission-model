@@ -4,7 +4,7 @@ Leakage-aware 30-day readmission baseline (logistic regression + gradient-booste
 
 ## Run
 
-Needs Synthea CSVs at `C:\Users\David Dunston\Documents\synthea\output\csv`.
+Needs Synthea CSVs at `Documents/synthea/output/csv` in your home folder (or edit `DATA_DIR` in each script).
 
 ```
 python readmission_model.py

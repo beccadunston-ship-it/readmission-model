@@ -11,7 +11,8 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
-DATA_DIR = Path(r"C:\Users\David Dunston\Documents\synthea\output\csv")
+# Default: Documents/synthea/output/csv in your home folder. Edit if yours is elsewhere.
+DATA_DIR = Path.home() / "Documents" / "synthea" / "output" / "csv"
 READMIT_WINDOW_DAYS = 30
 
 PT_OT_KEYWORDS = ["physical therapy", "occupational therapy"]

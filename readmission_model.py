@@ -57,7 +57,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-DATA_DIR = Path(r"C:\Users\David Dunston\Documents\synthea\output\csv")
+# Default: Documents/synthea/output/csv in your home folder. Edit if yours is elsewhere.
+DATA_DIR = Path.home() / "Documents" / "synthea" / "output" / "csv"
 READMIT_WINDOW_DAYS = 30
 PRIOR_WINDOW_DAYS = 180
 RANDOM_SEED = 42
@@ -89,6 +90,9 @@ EXCLUDED_NO_SIGNAL = [
     "transportation_barrier", "lives_alone_or_no_caregiver",
     "low_health_literacy", "housing_instability",
     "med_rec_completed", "dme_ordered_delivered",
+    # falls_6mo is simulated as fully independent noise (see
+    # add_clinical_risk_features), so it is excluded for the same reason.
+    "falls_6mo",
 ]
 EXCLUDED_LEAKAGE = ["followup_7day_completed"]
 EXCLUDED_TESTED_NO_LIFT = [
@@ -340,7 +344,7 @@ def prepare_features(df):
     feature_cols = [
         "age", "los_days", "prior_admits_180d", "comorbidity_count", "med_count",
         "self_care_score", "mobility_score",
-        "cognition_bims", "falls_6mo", "dx_codes_this_stay",
+        "cognition_bims", "dx_codes_this_stay",
     ]
     df = df.copy()
 
@@ -355,7 +359,7 @@ def prepare_features(df):
     print(f"Features used for training: {len(feature_cols)}")
     print()
     print("Computed but EXCLUDED from training:")
-    print(f"  No real signal (independent-random SDOH/process flags): {', '.join(EXCLUDED_NO_SIGNAL)}")
+    print(f"  No real signal (independent random draws: SDOH/process flags, falls): {', '.join(EXCLUDED_NO_SIGNAL)}")
     print(f"  Leakage/timing (not knowable at discharge): {', '.join(EXCLUDED_LEAKAGE)}")
     print(f"  Real data, tested, no lift (med_count already captured it): {', '.join(EXCLUDED_TESTED_NO_LIFT)}")
     print()
